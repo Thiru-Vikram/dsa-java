@@ -1,8 +1,58 @@
-package Math;
+package Basics;
 
-import java.util.HashSet;
+import java.util.*;
 
-public class Problems {
+public class Math {
+
+    // To find prime numbers there is two codes
+
+    // 1. given single digit check prime or not
+    // tc is o(sqrt(n)) sc is o(1)
+    public static boolean isPrime(int val) {
+        if (val <= 1)
+            return false;
+        if (val == 2)
+            return true;
+        if (val % 2 == 0)
+            return false;
+
+        for (int i = 3; i * i <= val; i += 2) {
+            if (val % i == 0)
+                return false;
+        }
+        return true;
+    }
+
+    // 2. given n print prime number upto n
+    // tc is o(n) sc is o(n)
+    public static void printPrimes(int n) {
+        if (n < 2)
+            return;
+
+        boolean[] isPrime = new boolean[n + 1];
+        Arrays.fill(isPrime, true);
+
+        // this loop creates the box
+        for (int i = 2; i * i <= n; i++) {
+            if (isPrime[i]) {
+                // loop start with its own number
+                // 2*2, 3*3 etc cause after 2 if u start for 3 u again no need to perform 3 * 2
+                // this is done in 2 table itlself right so i * i and till <= n and +=i cause
+                // mutliples for ex 5 * 2 = 10, 5 * 3 = 15 that 10 and 15 diff is 5 right that
+                // number itself so i
+                for (int j = i * i; j <= n; j += i) {
+                    isPrime[j] = false;
+                }
+            }
+        }
+
+        // this loop checks the box in o(1)
+        for (int i = 2; i <= n; i++) {
+            if (isPrime[i]) {
+                System.out.print(i + " ");
+            }
+        }
+    }
 
     // finding hcf Euclidean Algorithm
     // tc is o(log min(a,b)) sc is o(1).
